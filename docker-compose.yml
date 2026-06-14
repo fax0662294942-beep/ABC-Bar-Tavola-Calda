@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: appbar-postgres
+    environment:
+      POSTGRES_DB: appbar
+      POSTGRES_USER: appbar
+      POSTGRES_PASSWORD: appbar_dev_pwd
+    ports:
+      - "5432:5432"
+    volumes:
+      - appbar_pgdata:/var/lib/postgresql/data
+volumes:
+  appbar_pgdata:
